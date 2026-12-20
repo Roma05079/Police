@@ -49,14 +49,16 @@ td{padding:6px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:ri
 .box{background:var(--card);border:2px solid var(--b);border-radius:16px;padding:18px;width:100%;max-width:420px;max-height:90dvh;overflow:auto;animation:glow 1s steps(1) infinite}
 @keyframes glow{0%{border-color:var(--r);box-shadow:0 0 24px #ff2d3d88}50%{border-color:var(--b);box-shadow:0 0 24px #2d7bff88}}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:3px 0 6px}.chip{flex:none;border:2px solid var(--line);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 12px}.chip.on{background:var(--b);border-color:var(--b)}
+.bms{display:flex;gap:4px;overflow-x:auto;margin-top:8px}.bm{flex:none;border:0;border-radius:8px 8px 0 0;background:#242d47;color:var(--mut);padding:8px 12px;font-weight:700;border-bottom:3px solid transparent}.bm.on{background:#fff2c0;color:#222;border-bottom-color:var(--y)}
+.cam{animation:fk .25s steps(2) infinite}@keyframes fk{50%{opacity:.94}}
 .big{font-size:26px;font-weight:900;margin:0 0 8px}
 .ok{color:var(--g)}.bad{color:var(--r)}
-</style>
+.i{width:1.15em;height:1.15em;vertical-align:-.2em;fill:currentColor;flex:none}.av .i{width:34px;height:34px;color:#7fb0ff}</style>
 </head>
-<body>
+<body><svg width="0" height="0" style="position:absolute"><defs><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4a2 2 0 012-2h13v17H6a1 1 0 000 2h13v1H6a2 2 0 01-2-2zm4 3v2h8V7z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M12 2l9 4.5v11L12 22l-9-4.5v-11zM12 4.2L6.2 7 12 9.8 17.8 7zM5 8.6v7.7l6 3v-7.7zm14 0l-6 3v7.7l6-3z"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11c1.1 0 2 .9 2 2v5h-2v2h-3v-2H8v2H5v-2H3v-5c0-1.1.9-2 2-2zm2.4-4l-1 3h11.2l-1-3zM6.5 13a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm11 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M7 18a2 2 0 100 4 2 2 0 000-4zm10 0a2 2 0 100 4 2 2 0 000-4zM1 2v2h2l3.6 7.6-1.4 2.4c-.2.3-.2.7-.2 1 0 1.1.9 2 2 2h12v-2H7.4l1-1.8h7.5c.8 0 1.4-.4 1.7-1L21 5H5.2L4.3 2z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M9 2h6v2H9zM12 6a8 8 0 100 16 8 8 0 000-16zm1 3v5l3 2-1 1.5-4-2.7V9z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 2a8 8 0 110 16 8 8 0 010-16z"/><text x="12" y="16.3" text-anchor="middle" font-size="11" font-weight="700" font-family="Arial">₽</text></symbol><symbol id="i-cross" viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></symbol><symbol id="i-cuffs" viewBox="0 0 24 24"><path d="M8 4a5 5 0 100 10A5 5 0 008 4zm0 2.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM16 10a5 5 0 100 10 5 5 0 000-10zm0 2.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z"/></symbol><symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 9v4c0 1.7 3.6 3 8 3s8-1.3 8-3V9c0 1.7-3.6 3-8 3S4 10.7 4 9zm0 6v3c0 1.7 3.6 3 8 3s8-1.3 8-3v-3c0 1.7-3.6 3-8 3s-8-1.3-8-3z"/></symbol><symbol id="i-diamond" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z"/></symbol><symbol id="i-female" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="4"/><path d="M12 12c-2 0-4 1-5 3l-3 6h16l-3-6c-1-2-3-3-5-3z"/></symbol><symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 2s5 4.5 5 10a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-8.5z"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 5h7l2 2h9v12H3z"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 4a9 9 0 00-9 9c0 2 .7 3.9 1.8 5.4h14.4A9 9 0 0021 13a9 9 0 00-9-9zm1 3v4.2l3 1.8-.8 1.3-3.8-2.3V7z"/></symbol><symbol id="i-grass" viewBox="0 0 24 24"><path d="M3 21h18v-2H3zM5 19c0-5 1-9 2-12 1 3 1 7 1 12zM10 19c0-6 1-12 2-16 1 4 2 10 2 16zM16 19c0-4 1-8 2-10 1 2 1 6 1 10z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M17 9V7a5 5 0 00-10 0v2H5v12h14V9zM9 7a3 3 0 016 0v2H9z"/></symbol><symbol id="i-male" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6v2H9zm0 4h6v2H9z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M10 3a7 7 0 015.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1110 3zm0 2a5 5 0 100 10 5 5 0 000-10z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></symbol><symbol id="i-siren" viewBox="0 0 24 24"><path d="M5 20h14v2H5zM7 20v-6a5 5 0 0110 0v6zM11 3h2v3h-2zM3.5 6l1.4-1.4 2 2L5.5 8zM20.5 6l-1.4-1.4-2 2L18.5 8z"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5v14l9-7zM15 5h3v14h-3z"/></symbol><symbol id="i-spk" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM15 8.5a4.5 4.5 0 010 7zM17.5 5.5a9 9 0 010 13l-1.4-1.4a7 7 0 000-10.2z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 7h12l-1 14H7zM9 3h6l1 2h4v2H4V5h4z"/></symbol><symbol id="i-cctv" viewBox="0 0 24 24"><path d="M4 7h11a2 2 0 012 2v1l4-2v8l-4-2v1a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2zm1 3v2h4v-2z"/></symbol></defs></svg>
 <div class="sir" id="s1"></div>
-<div class="hd"><h1><span>🚨</span> ПОЛИЦИЯ</h1><div class="st" id="st"></div></div>
-<div class="tabs"><button class="tab on" data-t="0">📁 Дело</button><button class="tab" data-t="1">🗂 База</button><button class="tab" data-t="2">🔒 Камера</button></div>
+<div class="hd"><h1><span><svg class='i'><use href='#i-siren'/></svg></span> ПОЛИЦИЯ</h1><div class="st" id="st"></div></div>
+<div class="tabs"><button class="tab on" data-t="0"><svg class='i'><use href='#i-folder'/></svg> Дело</button><button class="tab" data-t="1"><svg class='i'><use href='#i-db'/></svg> База</button><button class="tab" data-t="2"><svg class='i'><use href='#i-lock'/></svg> Камера</button></div>
 <main id="mn"></main>
 <div class="mod" id="md"><div class="box" id="bx"></div></div>
 <script>
@@ -69,86 +71,118 @@ const HAIR=["чёрные","русые","рыжие","седые"],JOB=["вод�
 const SM="Смирнов Козлов Орлов Волков Белов Громов Лисицын Седов Крылов Зайцев Котов Дроздов Мельников Рогов Тихонов Фомин Ершов Носов Лаптев Игнатов Юдин Попов Власов".split(" ");
 const NM="Иван Пётр Глеб Артём Денис Макс Олег Тимур Кирилл Антон Борис Степан Фёдор Егор Дмитрий Лев Руслан Павел Никита Матвей Семён Влад".split(" ");
 const NF="Анна Мария Ольга Вера Нина Алиса Дарья Елена Ксения Лиля Маша Полина Софья Таня Ульяна Юлия Яна Злата Лада Ева Рита Зоя Алла".split(" ");
+const CLH={красный:"#c0392b",синий:"#2d6fd6",зелёный:"#2e8b57",чёрный:"#1b1b1b",серый:"#8a8f98",жёлтый:"#e0b81f"},CLO=Object.keys(CLH),HEX={"чёрные":"#1a1410","русые":"#8a6a3c","рыжие":"#c4561a","седые":"#d5d5d5"},CH={"красная":"#c0392b","синяя":"#2d6fd6","белая":"#f0f0f0","чёрная":"#222","серая":"#8a8f98"};
+const KIND=["Кража","Ограбление","Угон","Взлом","Парковка","Скорость","Шум","Мусор"];
 const names=[["Шабалов Роман",1],["Бузикова Самира",0],["Пузикова Эмили",0],["Шабалин Алёша",1],["Шабалова Арина",0]];
 NM.forEach((n,i)=>names.push([SM[i]+" "+n,1]));
 NF.forEach((n,i)=>names.push([SM[(i+7)%23]+"а "+n,0]));
-const P=names.map(([n,m],i)=>({id:i,n,m,age:16+Math.floor(rnd()*55),hair:pick(HAIR),job:pick(JOB),car:pick(CAR),d:pick(DIS),pr:rnd()<.3,jail:0,fine:0}));
+const P=names.map(([n,m],i)=>({id:i,n,m,age:16+Math.floor(rnd()*55),hair:pick(HAIR),job:pick(JOB),car:pick(CAR),d:pick(DIS),cl:pick(CLO),rec:(()=>{const r=[];if(rnd()<.55){r.push(pick(KIND));if(rnd()<.35)r.push(pick(KIND))}return[...new Set(r)]})(),jail:0,fine:0}));
 P.forEach(p=>{if(p.age<20)p.job="студент"});
 const ab=a=>a<26?"молодой (до 25 лет)":a<46?"среднего возраста (26–45)":"пожилой (46+)";
 const ag=a=>a<26?0:a<46?1:2;
-const CL={m:p=>!!p.m,hair:p=>p.hair,car:p=>p.car,job:p=>p.job,d:p=>p.d,age:p=>ag(p.age),pr:p=>p.pr};
-const TX={m:p=>p.m?"Свидетель: «Это был мужчина».":"Свидетель: «Это была женщина».",hair:p=>`Очевидец: «У него(неё) ${p.hair} волосы».`,car:p=>`Камера: рядом стояла ${p.car} машина подозреваемого.`,job:p=>`Консьерж: «Работает — ${p.job}».`,d:p=>`Участковый: живёт в районе «${p.d}».`,age:p=>`Очевидец: «Выглядит ${ab(p.age)}».`,pr:p=>p.pr?"База: ранее судим(а).":"База: ранее не судим(а)."};
+const CL={cl:p=>p.cl,m:p=>!!p.m,hair:p=>p.hair,car:p=>p.car,job:p=>p.job,d:p=>p.d,age:p=>ag(p.age),pr:p=>p.rec.length>0,hist:p=>p.rec.includes(S.k)};
+const TX={m:p=>p.m?"Свидетель: «Это был мужчина».":"Свидетель: «Это была женщина».",hair:p=>`Очевидец: «У него(неё) ${p.hair} волосы».`,car:p=>`Камера: рядом стояла ${p.car} машина подозреваемого.`,job:p=>`Консьерж: «Работает — ${p.job}».`,d:p=>`Участковый: живёт в районе «${p.d}».`,age:p=>`Очевидец: «Выглядит ${ab(p.age)}».`,pr:p=>p.rec.length?"База: ранее судим(а).":"База: ранее не судим(а).",hist:()=>`Картотека: почерк похож на прошлые дела («${S.k}»). Сверьте криминальное прошлое подозреваемых.`};
 const O=a=>a.map(x=>[x,x]);
-const FO={m:[["Муж.",true],["Жен.",false]],age:[["до 25",0],["26–45",1],["46+",2]],hair:O(HAIR),car:O(CAR),job:O(JOB),d:O(DIS),pr:[["судим",true],["не судим",false]]};
-const FL={m:"Пол",age:"Возраст",hair:"Волосы",car:"Машина",job:"Работа",d:"Район",pr:"Судимость"};
-const MAJOR=[["Кража в магазине","🛒",3],["Ограбление ювелирного","💎",8],["Угон автомобиля","🚗",5],["Взлом склада","📦",4]];
-const MINOR=[["Парковка на газоне","🌱",1500],["Превышение скорости","🏎️",2500],["Ночной шум","📢",1000],["Мусор не в урне","🗑️",3000]];
+const FO={m:[["Муж.",true],["Жен.",false]],age:[["до 25",0],["26–45",1],["46+",2]],hair:O(HAIR),car:O(CAR),job:O(JOB),d:O(DIS),pr:[["судим",true],["не судим",false]],cl:O(CLO)};
+const FL={m:"Пол",age:"Возраст",hair:"Волосы",car:"Машина",job:"Работа",d:"Район",pr:"Судимость",cl:"Одежда"};
+const MAJOR=[["Кража в магазине","<svg class='i'><use href='#i-cart'/></svg>",3,"Кража"],["Ограбление ювелирного","<svg class='i'><use href='#i-diamond'/></svg>",8,"Ограбление"],["Угон автомобиля","<svg class='i'><use href='#i-car'/></svg>",5,"Угон"],["Взлом склада","<svg class='i'><use href='#i-box'/></svg>",4,"Взлом"]];
+const MINOR=[["Парковка на газоне","<svg class='i'><use href='#i-grass'/></svg>",1500,"Парковка"],["Превышение скорости","<svg class='i'><use href='#i-gauge'/></svg>",2500,"Скорость"],["Ночной шум","<svg class='i'><use href='#i-spk'/></svg>",1000,"Шум"],["Мусор не в урне","<svg class='i'><use href='#i-trash'/></svg>",3000,"Мусор"]];
 const RK=["Стажёр","Сержант","Лейтенант","Капитан","Майор","Полковник","Генерал"];
-const S={score:0,fines:0,streak:0,c:null,tab:0,q:"",F:{},t0:0,jq:[]};
+const S={score:0,fines:0,streak:0,c:null,tab:0,q:"",F:{},t0:0,jq:[],k:"",bk:0};
 const R=a=>a[Math.floor(Math.random()*a.length)];
 const lvl=()=>1+Math.floor(S.score/100);
 function newCase(){
  const pool=P.filter(p=>!p.jail),mk=Math.min(2+Math.floor(lvl()/2),5);
- for(let t=0;t<400;t++){
-  const u=R(pool),ks=[];let c=pool;
-  for(const k of Object.keys(CL).sort(()=>Math.random()-.5)){ks.push(k);c=c.filter(p=>CL[k](p)==CL[k](u));if(c.length==1&&ks.length>=mk)break}
-  if(c.length==1){const minor=Math.random()<.45;S.c={u,ks,minor,cr:minor?R(MINOR):R(MAJOR)};S.q="";S.F={};S.t0=Date.now();return}
+ for(let t=0;t<600;t++){
+  const minor=Math.random()<.45,cr=minor?R(MINOR):R(MAJOR);S.k=cr[3];
+  const tw=Math.random()<.5,u=R(tw?pool.filter(p=>p.rec.includes(S.k)):pool);
+  if(!u)continue;
+  const ks=[];let c=pool;
+  for(const k of Object.keys(CL).filter(k=>!["hist","job","pr"].includes(k)).sort(()=>Math.random()-.5)){ks.push(k);c=c.filter(p=>CL[k](p)==CL[k](u));if(c.length<=(tw?2:1)&&ks.length>=mk)break}
+  if(c.length==2){ks.push("hist");c=c.filter(p=>CL.hist(p)==CL.hist(u))}
+  if(c.length==1){S.c={u,ks,minor,cr};S.q="";S.F={};S.bk=0;S.t0=Date.now();return}
  }
 }
-function head(){$("st").innerHTML=`🎖 ${RK[Math.min(lvl()-1,6)]} (ур. ${lvl()})<br>⭐ <b>${S.score}</b> · 🔥 <b>${S.streak}</b> · 💰 ${S.fines} ₽`}
-const clues=()=>S.c.ks.map(k=>`<div class="clue">${TX[k](S.c.u)}</div>`).join("");
-setInterval(()=>{const e=$("tm");if(e){const s=Math.floor((Date.now()-S.t0)/1000);e.textContent=`⏱ ${s} с · бонус за скорость: +${Math.max(0,20-Math.floor(s/3))}`}},500);
+function fig(u){
+ const c=CLH[u.cl],h=HEX[u.hair],f=!u.m,a=ag(u.age);
+ return (a==0?`<rect x="-17" y="-70" width="9" height="26" rx="3" fill="#444"/>`:"")+
+ `<rect x="-9" y="-34" width="7" height="34" fill="#222"/><rect x="2" y="-34" width="7" height="34" fill="#222"/>`+
+ (f?`<path d="M-15 -34L-10 -72H10L15 -34z" fill="${c}"/>`:`<rect x="-13" y="-72" width="26" height="40" rx="4" fill="${c}"/>`)+
+ `<rect x="-20" y="-70" width="7" height="30" rx="3" fill="${c}"/><rect x="13" y="-70" width="7" height="30" rx="3" fill="${c}"/>`+
+ `<circle cy="-82" r="11" fill="#e8c3a0"/>`+(f?`<path d="M-12 -82a12 12 0 0124 0v24h-6v-16h-12v16h-6z" fill="${h}"/>`:`<path d="M-11 -84a11 11 0 0122 0z" fill="${h}"/>`)+
+ `<circle cx="-4" cy="-82" r="1.3" fill="#222"/><circle cx="4" cy="-82" r="1.3" fill="#222"/>`+(a==2?`<path d="M24 -44V0" stroke="#a8751f" stroke-width="3"/>`:"")}
+function scene(c){
+ const u=c.u,k=c.cr[3];
+ const car=(col,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-45" y="-26" width="90" height="18" rx="5" fill="${col}"/><path d="M-28 -26l8-14h32l10 14z" fill="${col}"/><path d="M-22 -26l6-11h12v11zM-2 -26v-11h12l7 11z" fill="#9ec9e8" opacity=".8"/><circle cx="-26" cy="-8" r="8" fill="#111"/><circle cx="26" cy="-8" r="8" fill="#111"/></g>`;
+ const me=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${fig(u)}</g>`;
+ const bx=(x,y,n)=>[...Array(n)].map((_,i)=>`<rect x="${x+i*22}" y="${y+(i%2)*4}" width="16" height="14" fill="${["#c0392b","#2d6fd6","#e0b81f","#2e8b57"][i%4]}"/>`).join("");
+ let b=`<rect width="320" height="220" fill="#16201c"/><rect y="190" width="320" height="30" fill="#0d1210"/>`,bg=car(CH[u.car],262,188,.62);
+ if(k=="Кража")b+=`<rect x="10" y="48" width="190" height="5" fill="#33423b"/><rect x="10" y="98" width="190" height="5" fill="#33423b"/>`+bx(18,34,8)+bx(18,84,8)+me(130,190)+`<rect x="143" y="140" width="12" height="10" rx="2" fill="#c8883a"/>`+bg;
+ else if(k=="Ограбление")b+=`<rect x="40" y="130" width="130" height="60" fill="#233" stroke="#8ab" stroke-width="2"/><path d="M60 150l8-8 8 8-8 10zM100 150l8-8 8 8-8 10zM140 150l8-8 8 8-8 10z" fill="#9fe"/><path d="M90 130l10 20-8 18" stroke="#fff" stroke-width="1.5" fill="none"/>`+me(205,190)+`<rect x="176" y="148" width="16" height="18" rx="3" fill="#222"/>`+bg;
+ else if(k=="Угон")b+=car("#6b7280",120,188,1.3)+me(205,190)+`<path d="M188 146l-22-8" stroke="#bbb" stroke-width="3"/>`+bg;
+ else if(k=="Взлом")b+=`<rect x="60" y="60" width="130" height="130" fill="#26302b"/><path d="M60 80h130M60 100h130M60 120h130M60 140h130M60 160h130" stroke="#0d1210"/>`+bx(205,176,4)+me(215,190)+`<path d="M197 132l-26-22" stroke="#bbb" stroke-width="4"/>`+bg;
+ else if(k=="Парковка")b+=`<rect y="168" width="320" height="52" fill="#1f4d2a"/><rect x="28" y="96" width="18" height="18" fill="#2d6fd6"/><path d="M37 114v52" stroke="#aaa" stroke-width="3"/>`+car(CH[u.car],125,196,1.3)+me(215,198);
+ else if(k=="Скорость")b+=`<rect y="150" width="320" height="70" fill="#242b29"/><path d="M0 188h320" stroke="#e0b81f" stroke-dasharray="14 12"/><path d="M0 154h60M0 168h80M10 180h60" stroke="#fff" opacity=".5"/><text x="20" y="40" fill="#f55" font-size="16" font-family="monospace">92 км/ч</text><g transform="translate(176 174) scale(.3)">${fig(u)}</g>`+car(CH[u.car],170,192,1.5);
+ else if(k=="Шум")b+=`<rect x="40" y="30" width="130" height="120" fill="#222c28"/><rect x="62" y="50" width="86" height="80" fill="#e0b81f" opacity=".45"/><rect x="100" y="150" width="26" height="40" fill="#111"/><circle cx="113" cy="170" r="9" fill="#444"/><path d="M135 160q8 10 0 20M145 154q14 16 0 32" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>`+me(200,190)+bg;
+ else b+=`<rect x="60" y="150" width="24" height="40" fill="#445"/><rect x="56" y="146" width="32" height="6" fill="#556"/><circle cx="150" cy="182" r="9" fill="#111"/>`+me(205,190)+bg;
+ const t="0"+(u.id%5+1)+":"+(10+u.id%50)+":"+(10+(u.id*7)%50);
+ return `<svg viewBox="0 0 320 220" style="width:100%;display:block;border:3px solid #111;border-radius:8px;background:#000;filter:saturate(.55) contrast(1.1)"><defs><pattern id="sl" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.5" fill="#000" opacity=".3"/></pattern><symbol id="i-cctv" viewBox="0 0 24 24"><path d="M4 7h11a2 2 0 012 2v1l4-2v8l-4-2v1a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2zm1 3v2h4v-2z"/></symbol></defs>${b}<rect x="236" y="26" width="76" height="22" rx="3" fill="#1d6b36"/><text x="274" y="41" fill="#fff" font-size="11" text-anchor="middle">${u.d}</text><rect width="320" height="220" fill="url(#sl)"/><text x="10" y="18" fill="#f33" font-size="13" font-family="monospace">● REC</text><text x="310" y="214" text-anchor="end" fill="#cfd" font-size="11" font-family="monospace">КАМ-${u.id%7+1} ${t}</text></svg>`}
+function video(){const c=S.c;modal(`<p class="big">Видеонаблюдение</p><div class="mut" style="margin-bottom:6px">${c.cr[0]}</div><div class="cam">${scene(c)}</div><div class="mut" style="font-size:13px;margin-top:6px">Рюкзак — до 25 лет, трость — 46+. Машина и табличка с районом на записи — тоже улики.</div>${c.ks.includes("hist")?'<div class="clue" style="margin-top:8px">Манера знакома: подобное уже случалось. Проверьте досье подозреваемых.</div>':""}<button class="btn w" onclick="closeM()">Закрыть</button>`)}
+function head(){$("st").innerHTML=`<svg class='i'><use href='#i-shield'/></svg> ${RK[Math.min(lvl()-1,6)]} (ур. ${lvl()})<br><svg class='i'><use href='#i-star'/></svg> <b>${S.score}</b> · <svg class='i'><use href='#i-fire'/></svg> <b>${S.streak}</b> · <svg class='i'><use href='#i-coin'/></svg> ${S.fines} ₽`}
+const clues=()=>{const c=S.c,ts=c.ks.map(k=>TX[k](c.u).split(": ")),bk=Math.min(S.bk,ts.length-1);
+ return `<div class="bms">${ts.map((t,i)=>`<button class="bm ${i==bk?"on":""}" onclick="S.bk=${i};render()">${t[0]}</button>`).join("")}</div><div class="clue" style="border-radius:0 8px 8px 8px">${ts[bk].slice(1).join(": ")}</div>`};
+setInterval(()=>{const e=$("tm");if(e){const s=Math.floor((Date.now()-S.t0)/1000);e.innerHTML=`<svg class='i'><use href='#i-clock'/></svg> ${s} с · бонус за скорость: +${Math.max(0,20-Math.floor(s/3))}`}},500);
 function render(){
  head();document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",+b.dataset.t==S.tab));
  const m=$("mn"),c=S.c;
  if(S.tab==0){
   m.innerHTML=`<div class="card"><span class="tag ${c.minor?"m":""}">${c.minor?"НАРУШЕНИЕ":"ПРЕСТУПЛЕНИЕ"}</span><h2>${c.cr[1]} ${c.cr[0]}</h2>
-  <div class="mut">${c.minor?"Найдите нарушителя и оштрафуйте по кодексу.":"Найдите преступника и арестуйте."} Личность неизвестна, есть только показания:</div>${clues()}
+  <div class="mut">${c.minor?"Найдите нарушителя и оштрафуйте по кодексу.":"Найдите преступника и арестуйте."} Личность неизвестна. Изучите запись камеры наблюдения.</div><button class="btn w" style="margin-top:10px" onclick="video()"><svg class='i'><use href='#i-cctv'/></svg> Видеонаблюдение</button>
   <div id="tm" class="mut" style="margin:8px 0"></div>
-  <button class="btn w" onclick="S.tab=1;render()">🗂 Искать в базе</button>
-  <button class="btn y w" onclick="S.streak=0;S.score=Math.max(0,S.score-5);newCase();render()">⏭ Пропустить (−5)</button></div>
-  <div class="card"><h3>📖 Кодекс штрафов</h3><table>${MINOR.map(x=>`<tr><td>${x[1]} ${x[0]}</td><td>${x[2]} ₽</td></tr>`).join("")}</table></div>`;
+  <button class="btn w" onclick="S.tab=1;render()"><svg class='i'><use href='#i-db'/></svg> Искать в базе</button>
+  <button class="btn y w" onclick="S.streak=0;S.score=Math.max(0,S.score-5);newCase();render()"><svg class='i'><use href='#i-skip'/></svg> Пропустить (−5)</button></div>
+  <div class="card"><h3><svg class='i'><use href='#i-book'/></svg> Кодекс штрафов</h3><table>${MINOR.map(x=>`<tr><td>${x[1]} ${x[0]}</td><td>${x[2]} ₽</td></tr>`).join("")}</table></div>`;
  }else if(S.tab==1){
-  m.innerHTML=`<div class="card"><b>Показания:</b>${clues()}</div><input id="q" value="${S.q}" placeholder="🔍 Поиск по имени…">`+Object.keys(FO).map(k=>`<div class="mut" style="font-size:12px">${FL[k]}</div><div class="chips">${FO[k].map(([l,v],i)=>`<button class="chip ${S.F[k]===v?"on":""}" onclick="tg('${k}',${i})">${l}</button>`).join("")}</div>`).join("")+`<div id="ls" style="margin-top:8px"></div>`;
-  $("q").oninput=()=>{S.q=$("q").value;list()};list();
+  m.innerHTML=`<div class="card"><b>${c.cr[1]} ${c.cr[0]}</b> <span class="tag ${c.minor?"m":""}">${c.minor?"НАРУШЕНИЕ":"ПРЕСТУПЛЕНИЕ"}</span><button class="btn w" onclick="video()"><svg class='i'><use href='#i-cctv'/></svg> Видеонаблюдение</button></div>`+Object.keys(FO).map(k=>`<div class="mut" style="font-size:12px">${FL[k]}</div><div class="chips">${FO[k].map(([l,v],i)=>`<button class="chip ${S.F[k]===v?"on":""}" onclick="tg('${k}',${i})">${l}</button>`).join("")}</div>`).join("")+`<div id="ls" style="margin-top:8px"></div>`;
+  list();
  }else{
   const j=P.filter(p=>p.jail);
-  m.innerHTML=`<div class="card"><h3>🔒 Камеры</h3><div class="mut">Заключённых: ${j.length}</div></div>`+(j.map(p=>`<div class="p j"><span class="av">${p.m?"👨":"👩"}</span><div><b>${p.n}</b><small>Срок: ${p.jail} г.</small></div></div>`).join("")||'<div class="mut">Камеры пусты.</div>');
+  m.innerHTML=`<div class="card"><h3><svg class='i'><use href='#i-lock'/></svg> Камеры</h3><div class="mut">Заключённых: ${j.length}</div></div>`+(j.map(p=>`<div class="p j"><span class="av">${p.m?"<svg class='i'><use href='#i-male'/></svg>":"<svg class='i'><use href='#i-female'/></svg>"}</span><div><b>${p.n}</b><small>Срок: ${p.jail} г.</small></div></div>`).join("")||'<div class="mut">Камеры пусты.</div>');
  }
 }
 function tg(k,i){const v=FO[k][i][1];if(S.F[k]===v)delete S.F[k];else S.F[k]=v;render()}
 function list(){
  const q=S.q.toLowerCase().trim(),ks=Object.keys(S.F);
  const r=P.filter(p=>(!q||p.n.toLowerCase().includes(q))&&ks.every(k=>CL[k](p)==S.F[k]));
- $("ls").innerHTML=`<div class="mut" style="margin-bottom:6px">Найдено: <b>${r.length}</b> ${ks.length||q?`<button class="chip" onclick="S.F={};S.q='';render()">✖ Сбросить</button>`:""}</div>`+((r.map(p=>`<div class="p ${p.jail?"j":""}" onclick="card(${p.id})"><span class="av">${p.m?"👨":"👩"}</span><div><b>${p.n} ${p.jail?"🔒":""}</b><small>${p.age} л. · ${p.job} · ${p.d}</small></div></div>`).join(""))||'<div class="mut">Никого не найдено. Сбросьте фильтры.</div>');
+ $("ls").innerHTML=`<div class="mut" style="margin-bottom:6px">Найдено: <b>${r.length}</b> ${ks.length||q?`<button class="chip" onclick="S.F={};S.q='';render()"><svg class='i'><use href='#i-cross'/></svg> Сбросить</button>`:""}</div>`+((r.map(p=>`<div class="p ${p.jail?"j":""}" onclick="card(${p.id})"><span class="av">${p.m?"<svg class='i'><use href='#i-male'/></svg>":"<svg class='i'><use href='#i-female'/></svg>"}</span><div><b>${p.n} ${p.jail?"<svg class='i'><use href='#i-lock'/></svg>":""}</b><small>${p.age} л. · волосы ${p.hair} · одежда ${p.cl}</small></div></div>`).join(""))||'<div class="mut">Никого не найдено. Сбросьте фильтры.</div>');
 }
 function modal(h){$("bx").innerHTML=h;$("md").classList.add("on")}
 function closeM(){$("md").classList.remove("on")}
 function card(id){
  const p=P[id];
- modal(`<p class="big">${p.m?"👨":"👩"} ${p.n}</p><div class="mut">Возраст: ${p.age} · Волосы: ${p.hair}<br>Работа: ${p.job}<br>Машина: ${p.car}<br>Район: ${p.d}<br>${p.pr?"⚠️ Ранее судим":"Не судим"}</div>
- ${p.jail?'<div class="bad" style="margin-top:10px">Уже в камере</div>':`<div class="row2" style="margin-top:12px"><button class="btn r" id="ar">🚔 Арестовать</button><button class="btn y" id="fn">💸 Штраф</button></div>`}
+ modal(`<p class="big">${p.m?"<svg class='i'><use href='#i-male'/></svg>":"<svg class='i'><use href='#i-female'/></svg>"} ${p.n}</p><div class="mut">Возраст: ${p.age} · Волосы: ${p.hair}<br>Одежда: ${p.cl}<br>Работа: ${p.job}<br>Машина: ${p.car}<br>Район: ${p.d}<br>Криминальное прошлое: <b>${p.rec.length?p.rec.join(", "):"чист"}</b></div>
+ ${p.jail?'<div class="bad" style="margin-top:10px">Уже в камере</div>':`<div class="row2" style="margin-top:12px"><button class="btn r" id="ar"><svg class='i'><use href='#i-cuffs'/></svg> Арестовать</button><button class="btn y" id="fn"><svg class='i'><use href='#i-receipt'/></svg> Штраф</button></div>`}
  <button class="btn w" style="background:#2b3654" onclick="closeM()">Отмена</button>`);
  if(!p.jail){$("ar").onclick=()=>verdict(p,"arrest");$("fn").onclick=()=>fineMenu(p)}
 }
 function fineMenu(p){
- modal(`<p class="big">💸 Штраф: ${p.n}</p><div class="mut">Сумму смотрите в кодексе.</div>`+[500,1000,1500,2500,3000,5000].map(a=>`<button class="btn y w" onclick="verdict(P[${p.id}],'fine',${a})">${a} ₽</button>`).join("")+`<button class="btn w" style="background:#2b3654" onclick="closeM()">Отмена</button>`);
+ modal(`<p class="big"><svg class='i'><use href='#i-receipt'/></svg> Штраф: ${p.n}</p><div class="mut">Сумму смотрите в кодексе.</div>`+[500,1000,1500,2500,3000,5000].map(a=>`<button class="btn y w" onclick="verdict(P[${p.id}],'fine',${a})">${a} ₽</button>`).join("")+`<button class="btn w" style="background:#2b3654" onclick="closeM()">Отмена</button>`);
 }
 function verdict(p,t,a){
  const c=S.c;
  const ok=p==c.u&&((t=="arrest"&&!c.minor)||(t=="fine"&&c.minor&&a==c.cr[2]));
  if(!ok){
   const bad=c.ks.find(k=>CL[k](p)!=CL[k](c.u));
-  const why=p!=c.u?`Это не тот человек. Не совпадает: <i>${TX[bad](c.u)}</i>`:c.minor&&t=="arrest"?"За мелкое нарушение сажать нельзя, нужен штраф.":t=="fine"&&!c.minor?"За тяжкое преступление нужен арест.":"Сумма не по кодексу.";
+  const why=p!=c.u?`${bad=="hist"?"Приметы совпадают, но в досье нет подобных дел — это не он.":"Это не тот человек. Сверьтесь с записью камеры."}`:c.minor&&t=="arrest"?"За мелкое нарушение сажать нельзя, нужен штраф.":t=="fine"&&!c.minor?"За тяжкое преступление нужен арест.":"Сумма не по кодексу.";
   S.score=Math.max(0,S.score-10);S.streak=0;head();
-  modal(`<p class="big bad">❌ Ошибка! −10</p>${why}<button class="btn w" onclick="closeM()">Продолжить</button>`);return;
+  modal(`<p class="big bad"><svg class='i'><use href='#i-cross'/></svg> Ошибка! −10</p>${why}<button class="btn w" onclick="closeM()">Продолжить</button>`);return;
  }
  const sec=Math.floor((Date.now()-S.t0)/1000),bonus=Math.max(0,20-Math.floor(sec/3)),mult=1+Math.min(S.streak,10)*.1,pts=Math.round((10+bonus)*mult);
  const old=lvl();S.score+=pts;S.streak++;let msg;
  if(t=="arrest"){p.jail=c.cr[2];S.jq.push(p);if(S.jq.length>15)S.jq.shift().jail=0;msg=`${p.n} отправлен в камеру на ${p.jail} г.`}
  else{S.fines+=a;msg=`${p.n} оштрафован на ${a} ₽.`}
  head();
- modal(`<p class="big ok">✅ Дело закрыто!</p>${msg}<br>За ${sec} с · <b>+${pts} очков</b> (серия ×${mult.toFixed(1)})${lvl()>old?`<br><b class="ok">🎖 Повышение: ${RK[Math.min(lvl()-1,6)]}! Дела станут сложнее.</b>`:""}<button class="btn g w" id="nx">Готово ✔</button>`);
+ modal(`<p class="big ok"><svg class='i'><use href='#i-check'/></svg> Дело закрыто!</p>${msg}<br>За ${sec} с · <b>+${pts} очков</b> (серия ×${mult.toFixed(1)})${lvl()>old?`<br><b class="ok"><svg class='i'><use href='#i-shield'/></svg> Повышение: ${RK[Math.min(lvl()-1,6)]}! Дела станут сложнее.</b>`:""}<button class="btn g w" id="nx">Готово <svg class='i'><use href='#i-check'/></svg></button>`);
  $("nx").onclick=()=>{closeM();newCase();S.tab=0;render()};
 }
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest(".tab");if(b){S.tab=+b.dataset.t;render()}};
