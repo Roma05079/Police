@@ -44,7 +44,7 @@ input:focus{outline:none;border-color:var(--b)}
 .p b{display:block}
 table{width:100%;border-collapse:collapse;font-size:14px}
 td{padding:6px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;color:var(--y);font-weight:700}
-.mod{position:fixed;inset:0;background:#000c;z-index:9;display:none;align-items:center;justify-content:center;padding:16px}
+.mod{position:fixed;top:0;left:0;right:0;bottom:0;background:#000c;z-index:9;display:none;align-items:center;justify-content:center;padding:16px}
 .mod.on{display:flex}
 .box{background:var(--card);border:2px solid var(--b);border-radius:16px;padding:18px;width:100%;max-width:420px;max-height:90dvh;overflow:auto;animation:glow 1s steps(1) infinite}
 @keyframes glow{0%{border-color:var(--r);box-shadow:0 0 24px #ff2d3d88}50%{border-color:var(--b);box-shadow:0 0 24px #2d7bff88}}
@@ -107,7 +107,7 @@ function render(){
   <div id="tm" class="mut" style="margin:8px 0"></div>
   <button class="btn w" onclick="S.tab=1;render()">🗂 Искать в базе</button>
   <button class="btn y w" onclick="S.streak=0;S.score=Math.max(0,S.score-5);newCase();render()">⏭ Пропустить (−5)</button></div>
-  <div class="card"><h3>📖 Кодекс штрафов</h3><table>${MINOR.map(x=>`<tr><td>${x[1]} ${x[0]}</td><td>${x[2]} ₽</td></tr>`).join("")}</table><div class="mut" style="margin-top:6px">Тяжкие преступления — только арест. Ошибка: −10 очков и серия 🔥 сбрасывается. Чем быстрее, тем больше очков. С ростом звания показаний всё меньше.</div></div>`;
+  <div class="card"><h3>📖 Кодекс штрафов</h3><table>${MINOR.map(x=>`<tr><td>${x[1]} ${x[0]}</td><td>${x[2]} ₽</td></tr>`).join("")}</table></div>`;
  }else if(S.tab==1){
   m.innerHTML=`<div class="card"><b>Показания:</b>${clues()}</div><input id="q" value="${S.q}" placeholder="🔍 Поиск по имени…">`+Object.keys(FO).map(k=>`<div class="mut" style="font-size:12px">${FL[k]}</div><div class="chips">${FO[k].map(([l,v],i)=>`<button class="chip ${S.F[k]===v?"on":""}" onclick="tg('${k}',${i})">${l}</button>`).join("")}</div>`).join("")+`<div id="ls" style="margin-top:8px"></div>`;
   $("q").oninput=()=>{S.q=$("q").value;list()};list();
@@ -123,16 +123,16 @@ function list(){
  $("ls").innerHTML=`<div class="mut" style="margin-bottom:6px">Найдено: <b>${r.length}</b> ${ks.length||q?`<button class="chip" onclick="S.F={};S.q='';render()">✖ Сбросить</button>`:""}</div>`+((r.map(p=>`<div class="p ${p.jail?"j":""}" onclick="card(${p.id})"><span class="av">${p.m?"👨":"👩"}</span><div><b>${p.n} ${p.jail?"🔒":""}</b><small>${p.age} л. · ${p.job} · ${p.d}</small></div></div>`).join(""))||'<div class="mut">Никого не найдено. Сбросьте фильтры.</div>');
 }
 function modal(h){$("bx").innerHTML=h;$("md").classList.add("on")}
-function close(){$("md").classList.remove("on")}
+function closeM(){$("md").classList.remove("on")}
 function card(id){
  const p=P[id];
  modal(`<p class="big">${p.m?"👨":"👩"} ${p.n}</p><div class="mut">Возраст: ${p.age} · Волосы: ${p.hair}<br>Работа: ${p.job}<br>Машина: ${p.car}<br>Район: ${p.d}<br>${p.pr?"⚠️ Ранее судим":"Не судим"}</div>
  ${p.jail?'<div class="bad" style="margin-top:10px">Уже в камере</div>':`<div class="row2" style="margin-top:12px"><button class="btn r" id="ar">🚔 Арестовать</button><button class="btn y" id="fn">💸 Штраф</button></div>`}
- <button class="btn w" style="background:#2b3654" onclick="close()">Закрыть</button>`);
+ <button class="btn w" style="background:#2b3654" onclick="closeM()">Отмена</button>`);
  if(!p.jail){$("ar").onclick=()=>verdict(p,"arrest");$("fn").onclick=()=>fineMenu(p)}
 }
 function fineMenu(p){
- modal(`<p class="big">💸 Штраф: ${p.n}</p><div class="mut">Сумму смотрите в кодексе.</div>`+[500,1000,1500,2500,3000,5000].map(a=>`<button class="btn y w" onclick="verdict(P[${p.id}],'fine',${a})">${a} ₽</button>`).join("")+`<button class="btn w" style="background:#2b3654" onclick="close()">Назад</button>`);
+ modal(`<p class="big">💸 Штраф: ${p.n}</p><div class="mut">Сумму смотрите в кодексе.</div>`+[500,1000,1500,2500,3000,5000].map(a=>`<button class="btn y w" onclick="verdict(P[${p.id}],'fine',${a})">${a} ₽</button>`).join("")+`<button class="btn w" style="background:#2b3654" onclick="closeM()">Отмена</button>`);
 }
 function verdict(p,t,a){
  const c=S.c;
@@ -141,15 +141,15 @@ function verdict(p,t,a){
   const bad=c.ks.find(k=>CL[k](p)!=CL[k](c.u));
   const why=p!=c.u?`Это не тот человек. Не совпадает: <i>${TX[bad](c.u)}</i>`:c.minor&&t=="arrest"?"За мелкое нарушение сажать нельзя, нужен штраф.":t=="fine"&&!c.minor?"За тяжкое преступление нужен арест.":"Сумма не по кодексу.";
   S.score=Math.max(0,S.score-10);S.streak=0;head();
-  modal(`<p class="big bad">❌ Ошибка! −10</p>${why}<button class="btn w" onclick="close()">Продолжить</button>`);return;
+  modal(`<p class="big bad">❌ Ошибка! −10</p>${why}<button class="btn w" onclick="closeM()">Продолжить</button>`);return;
  }
  const sec=Math.floor((Date.now()-S.t0)/1000),bonus=Math.max(0,20-Math.floor(sec/3)),mult=1+Math.min(S.streak,10)*.1,pts=Math.round((10+bonus)*mult);
  const old=lvl();S.score+=pts;S.streak++;let msg;
  if(t=="arrest"){p.jail=c.cr[2];S.jq.push(p);if(S.jq.length>15)S.jq.shift().jail=0;msg=`${p.n} отправлен в камеру на ${p.jail} г.`}
  else{S.fines+=a;msg=`${p.n} оштрафован на ${a} ₽.`}
  head();
- modal(`<p class="big ok">✅ Дело закрыто!</p>${msg}<br>За ${sec} с · <b>+${pts} очков</b> (серия ×${mult.toFixed(1)})${lvl()>old?`<br><b class="ok">🎖 Повышение: ${RK[Math.min(lvl()-1,6)]}! Дела станут сложнее.</b>`:""}<button class="btn g w" id="nx">Следующее дело ▶</button>`);
- $("nx").onclick=()=>{close();newCase();S.tab=0;render()};
+ modal(`<p class="big ok">✅ Дело закрыто!</p>${msg}<br>За ${sec} с · <b>+${pts} очков</b> (серия ×${mult.toFixed(1)})${lvl()>old?`<br><b class="ok">🎖 Повышение: ${RK[Math.min(lvl()-1,6)]}! Дела станут сложнее.</b>`:""}<button class="btn g w" id="nx">Готово ✔</button>`);
+ $("nx").onclick=()=>{closeM();newCase();S.tab=0;render()};
 }
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest(".tab");if(b){S.tab=+b.dataset.t;render()}};
 newCase();render();
