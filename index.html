@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Полиция</title>
+<meta name="claude:search" content="Бесконечная игра про работу полиции. По показаниям свидетелей находишь подозреваемого в базе из 50 человек с фильтрами, арестовываешь или штрафуешь по кодексу. Скорость и серии дают очки, растёт звание и сложность. Тёмный полицейский стиль с красно-синими мигалками. Похоже на Papers Please и детективные головоломки.">
+<style>
+:root{--bg:#0d1220;--card:#161d30;--line:#2b3654;--tx:#eef2ff;--mut:#8f9bbd;--r:#ff2d3d;--b:#2d7bff;--y:#ffd23f;--g:#2fcf7f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.35 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input{font:inherit}
+.sir{display:flex;height:10px;flex:none}
+.sir i{flex:1;animation:fl 1s steps(1) infinite}
+.sir i:nth-child(odd){background:var(--r)}.sir i:nth-child(even){background:var(--b)}
+.sir i:nth-child(even),.sir.b i:nth-child(odd){animation-delay:.5s}
+@keyframes fl{0%{opacity:1}50%{opacity:.15}}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;gap:8px}
+.hd h1{margin:0;font-size:18px;letter-spacing:.05em}
+.hd h1 span{display:inline-block;animation:lamp 1s steps(1) infinite}
+@keyframes lamp{0%{filter:drop-shadow(0 0 6px var(--r))}50%{filter:drop-shadow(0 0 6px var(--b))}}
+.st{font-size:14px;color:var(--mut);text-align:right}.st b{color:var(--y)}
+.tabs{display:flex;gap:6px;padding:0 12px 8px}
+.tab{flex:1;border:2px solid var(--line);background:var(--card);color:var(--tx);border-radius:10px;padding:10px 4px;font-weight:700}
+.tab.on{border-color:var(--b);background:#12275a;box-shadow:0 0 12px #2d7bff66}
+main{flex:1;overflow:auto;padding:0 12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.card h2,.card h3{margin:0 0 6px}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;background:var(--r);color:#fff}
+.tag.m{background:var(--y);color:#111}
+.clue{padding:10px;border-left:4px solid var(--b);background:#0f1527;margin:6px 0;border-radius:0 8px 8px 0}
+.btn{border:0;border-radius:10px;padding:12px 14px;font-weight:800;background:var(--b);color:#fff}
+.btn.r{background:var(--r)}.btn.y{background:var(--y);color:#111}.btn.g{background:var(--g);color:#06210f}
+.btn:disabled{opacity:.4}
+.w{width:100%;margin-top:8px}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1}
+input{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line);background:#0b0f1c;color:var(--tx);margin-bottom:10px}
+input:focus{outline:none;border-color:var(--b)}
+.p{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;cursor:pointer}
+.p.j{opacity:.5}
+.av{font-size:32px}
+.p small,.mut{color:var(--mut)}
+.p b{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:6px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;color:var(--y);font-weight:700}
+.mod{position:fixed;inset:0;background:#000c;z-index:9;display:none;align-items:center;justify-content:center;padding:16px}
+.mod.on{display:flex}
+.box{background:var(--card);border:2px solid var(--b);border-radius:16px;padding:18px;width:100%;max-width:420px;max-height:90dvh;overflow:auto;animation:glow 1s steps(1) infinite}
+@keyframes glow{0%{border-color:var(--r);box-shadow:0 0 24px #ff2d3d88}50%{border-color:var(--b);box-shadow:0 0 24px #2d7bff88}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:3px 0 6px}.chip{flex:none;border:2px solid var(--line);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 12px}.chip.on{background:var(--b);border-color:var(--b)}
+.big{font-size:26px;font-weight:900;margin:0 0 8px}
+.ok{color:var(--g)}.bad{color:var(--r)}
+</style>
+</head>
+<body>
+<div class="sir" id="s1"></div>
+<div class="hd"><h1><span>🚨</span> ПОЛИЦИЯ</h1><div class="st" id="st"></div></div>
+<div class="tabs"><button class="tab on" data-t="0">📁 Дело</button><button class="tab" data-t="1">🗂 База</button><button class="tab" data-t="2">🔒 Камера</button></div>
+<main id="mn"></main>
+<div class="mod" id="md"><div class="box" id="bx"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+$("s1").innerHTML="<i></i>".repeat(14);
+// ---- seeded database ----
+let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const HAIR=["чёрные","русые","рыжие","седые"],JOB=["водитель","повар","студент","охранник","учитель","курьер","механик","врач"],CAR=["красная","синяя","белая","чёрная","серая"],DIS=["Центр","Северный","Порт","Заречье","Дачный"];
+const SM="Смирнов Козлов Орлов Волков Белов Громов Лисицын Седов Крылов Зайцев Котов Дроздов Мельников Рогов Тихонов Фомин Ершов Носов Лаптев Игнатов Юдин Попов Власов".split(" ");
+const NM="Иван Пётр Глеб Артём Денис Макс Олег Тимур Кирилл Антон Борис Степан Фёдор Егор Дмитрий Лев Руслан Павел Никита Матвей Семён Влад".split(" ");
+const NF="Анна Мария Ольга Вера Нина Алиса Дарья Елена Ксения Лиля Маша Полина Софья Таня Ульяна Юлия Яна Злата Лада Ева Рита Зоя Алла".split(" ");
+const names=[["Шабалов Роман",1],["Бузикова Самира",0],["Пузикова Эмили",0],["Шабалин Алёша",1],["Шабалова Арина",0]];
+NM.forEach((n,i)=>names.push([SM[i]+" "+n,1]));
+NF.forEach((n,i)=>names.push([SM[(i+7)%23]+"а "+n,0]));
+const P=names.map(([n,m],i)=>({id:i,n,m,age:16+Math.floor(rnd()*55),hair:pick(HAIR),job:pick(JOB),car:pick(CAR),d:pick(DIS),pr:rnd()<.3,jail:0,fine:0}));
+P.forEach(p=>{if(p.age<20)p.job="студент"});
+const ab=a=>a<26?"молодой (до 25 лет)":a<46?"среднего возраста (26–45)":"пожилой (46+)";
+const ag=a=>a<26?0:a<46?1:2;
+const CL={m:p=>p.m,hair:p=>p.hair,car:p=>p.car,job:p=>p.job,d:p=>p.d,age:p=>ag(p.age),pr:p=>p.pr};
+const TX={m:p=>p.m?"Свидетель: «Это был мужчина».":"Свидетель: «Это была женщина».",hair:p=>`Очевидец: «У него(неё) ${p.hair} волосы».`,car:p=>`Камера: рядом стояла ${p.car} машина подозреваемого.`,job:p=>`Консьерж: «Работает — ${p.job}».`,d:p=>`Участковый: живёт в районе «${p.d}».`,age:p=>`Очевидец: «Выглядит ${ab(p.age)}».`,pr:p=>p.pr?"База: ранее судим(а).":"База: ранее не судим(а)."};
+const O=a=>a.map(x=>[x,x]);
+const FO={m:[["Муж.",true],["Жен.",false]],age:[["до 25",0],["26–45",1],["46+",2]],hair:O(HAIR),car:O(CAR),job:O(JOB),d:O(DIS),pr:[["судим",true],["не судим",false]]};
+const FL={m:"Пол",age:"Возраст",hair:"Волосы",car:"Машина",job:"Работа",d:"Район",pr:"Судимость"};
+const MAJOR=[["Кража в магазине","🛒",3],["Ограбление ювелирного","💎",8],["Угон автомобиля","🚗",5],["Взлом склада","📦",4]];
+const MINOR=[["Парковка на газоне","🌱",1500],["Превышение скорости","🏎️",2500],["Ночной шум","📢",1000],["Мусор не в урне","🗑️",3000]];
+const RK=["Стажёр","Сержант","Лейтенант","Капитан","Майор","Полковник","Генерал"];
+const S={score:0,fines:0,streak:0,c:null,tab:0,q:"",F:{},t0:0,jq:[]};
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const lvl=()=>1+Math.floor(S.score/100);
+function newCase(){
+ const pool=P.filter(p=>!p.jail),mk=Math.min(2+Math.floor(lvl()/2),5);
+ for(let t=0;t<400;t++){
+  const u=R(pool),ks=[];let c=pool;
+  for(const k of Object.keys(CL).sort(()=>Math.random()-.5)){ks.push(k);c=c.filter(p=>CL[k](p)==CL[k](u));if(c.length==1&&ks.length>=mk)break}
+  if(c.length==1){const minor=Math.random()<.45;S.c={u,ks,minor,cr:minor?R(MINOR):R(MAJOR)};S.q="";S.F={};S.t0=Date.now();return}
+ }
+}
+function head(){$("st").innerHTML=`🎖 ${RK[Math.min(lvl()-1,6)]} (ур. ${lvl()})<br>⭐ <b>${S.score}</b> · 🔥 <b>${S.streak}</b> · 💰 ${S.fines} ₽`}
+const clues=()=>S.c.ks.map(k=>`<div class="clue">${TX[k](S.c.u)}</div>`).join("");
+setInterval(()=>{const e=$("tm");if(e){const s=Math.floor((Date.now()-S.t0)/1000);e.textContent=`⏱ ${s} с · бонус за скорость: +${Math.max(0,20-Math.floor(s/3))}`}},500);
+function render(){
+ head();document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",+b.dataset.t==S.tab));
+ const m=$("mn"),c=S.c;
+ if(S.tab==0){
+  m.innerHTML=`<div class="card"><span class="tag ${c.minor?"m":""}">${c.minor?"НАРУШЕНИЕ":"ПРЕСТУПЛЕНИЕ"}</span><h2>${c.cr[1]} ${c.cr[0]}</h2>
+  <div class="mut">${c.minor?"Найдите нарушителя и оштрафуйте по кодексу.":"Найдите преступника и арестуйте."} Личность неизвестна, есть только показания:</div>${clues()}
+  <div id="tm" class="mut" style="margin:8px 0"></div>
+  <button class="btn w" onclick="S.tab=1;render()">🗂 Искать в базе</button>
+  <button class="btn y w" onclick="S.streak=0;S.score=Math.max(0,S.score-5);newCase();render()">⏭ Пропустить (−5)</button></div>
+  <div class="card"><h3>📖 Кодекс штрафов</h3><table>${MINOR.map(x=>`<tr><td>${x[1]} ${x[0]}</td><td>${x[2]} ₽</td></tr>`).join("")}</table><div class="mut" style="margin-top:6px">Тяжкие преступления — только арест. Ошибка: −10 очков и серия 🔥 сбрасывается. Чем быстрее, тем больше очков. С ростом звания показаний всё меньше.</div></div>`;
+ }else if(S.tab==1){
+  m.innerHTML=`<div class="card"><b>Показания:</b>${clues()}</div><input id="q" value="${S.q}" placeholder="🔍 Поиск по имени…">`+Object.keys(FO).map(k=>`<div class="mut" style="font-size:12px">${FL[k]}</div><div class="chips">${FO[k].map(([l,v],i)=>`<button class="chip ${S.F[k]===v?"on":""}" onclick="tg('${k}',${i})">${l}</button>`).join("")}</div>`).join("")+`<div id="ls" style="margin-top:8px"></div>`;
+  $("q").oninput=()=>{S.q=$("q").value;list()};list();
+ }else{
+  const j=P.filter(p=>p.jail);
+  m.innerHTML=`<div class="card"><h3>🔒 Камеры</h3><div class="mut">Заключённых: ${j.length}</div></div>`+(j.map(p=>`<div class="p j"><span class="av">${p.m?"👨":"👩"}</span><div><b>${p.n}</b><small>Срок: ${p.jail} г.</small></div></div>`).join("")||'<div class="mut">Камеры пусты.</div>');
+ }
+}
+function tg(k,i){const v=FO[k][i][1];if(S.F[k]===v)delete S.F[k];else S.F[k]=v;render()}
+function list(){
+ const q=S.q.toLowerCase().trim(),ks=Object.keys(S.F);
+ const r=P.filter(p=>(!q||p.n.toLowerCase().includes(q))&&ks.every(k=>CL[k](p)===S.F[k]));
+ $("ls").innerHTML=(r.map(p=>`<div class="p ${p.jail?"j":""}" onclick="card(${p.id})"><span class="av">${p.m?"👨":"👩"}</span><div><b>${p.n} ${p.jail?"🔒":""}</b><small>${p.age} л. · ${p.job} · ${p.d}</small></div></div>`).join(""))||'<div class="mut">Никого не найдено. Сбросьте фильтры.</div>';
+}
+function modal(h){$("bx").innerHTML=h;$("md").classList.add("on")}
+function close(){$("md").classList.remove("on")}
+function card(id){
+ const p=P[id];
+ modal(`<p class="big">${p.m?"👨":"👩"} ${p.n}</p><div class="mut">Возраст: ${p.age} · Волосы: ${p.hair}<br>Работа: ${p.job}<br>Машина: ${p.car}<br>Район: ${p.d}<br>${p.pr?"⚠️ Ранее судим":"Не судим"}</div>
+ ${p.jail?'<div class="bad" style="margin-top:10px">Уже в камере</div>':`<div class="row2" style="margin-top:12px"><button class="btn r" id="ar">🚔 Арестовать</button><button class="btn y" id="fn">💸 Штраф</button></div>`}
+ <button class="btn w" style="background:#2b3654" onclick="close()">Закрыть</button>`);
+ if(!p.jail){$("ar").onclick=()=>verdict(p,"arrest");$("fn").onclick=()=>fineMenu(p)}
+}
+function fineMenu(p){
+ modal(`<p class="big">💸 Штраф: ${p.n}</p><div class="mut">Сумму смотрите в кодексе.</div>`+[500,1000,1500,2500,3000,5000].map(a=>`<button class="btn y w" onclick="verdict(P[${p.id}],'fine',${a})">${a} ₽</button>`).join("")+`<button class="btn w" style="background:#2b3654" onclick="close()">Назад</button>`);
+}
+function verdict(p,t,a){
+ const c=S.c;
+ const ok=p==c.u&&((t=="arrest"&&!c.minor)||(t=="fine"&&c.minor&&a==c.cr[2]));
+ if(!ok){
+  const bad=c.ks.find(k=>CL[k](p)!=CL[k](c.u));
+  const why=p!=c.u?`Это не тот человек. Не совпадает: <i>${TX[bad](c.u)}</i>`:c.minor&&t=="arrest"?"За мелкое нарушение сажать нельзя, нужен штраф.":t=="fine"&&!c.minor?"За тяжкое преступление нужен арест.":"Сумма не по кодексу.";
+  S.score=Math.max(0,S.score-10);S.streak=0;head();
+  modal(`<p class="big bad">❌ Ошибка! −10</p>${why}<button class="btn w" onclick="close()">Продолжить</button>`);return;
+ }
+ const sec=Math.floor((Date.now()-S.t0)/1000),bonus=Math.max(0,20-Math.floor(sec/3)),mult=1+Math.min(S.streak,10)*.1,pts=Math.round((10+bonus)*mult);
+ const old=lvl();S.score+=pts;S.streak++;let msg;
+ if(t=="arrest"){p.jail=c.cr[2];S.jq.push(p);if(S.jq.length>15)S.jq.shift().jail=0;msg=`${p.n} отправлен в камеру на ${p.jail} г.`}
+ else{S.fines+=a;msg=`${p.n} оштрафован на ${a} ₽.`}
+ head();
+ modal(`<p class="big ok">✅ Дело закрыто!</p>${msg}<br>За ${sec} с · <b>+${pts} очков</b> (серия ×${mult.toFixed(1)})${lvl()>old?`<br><b class="ok">🎖 Повышение: ${RK[Math.min(lvl()-1,6)]}! Дела станут сложнее.</b>`:""}<button class="btn g w" id="nx">Следующее дело ▶</button>`);
+ $("nx").onclick=()=>{close();newCase();S.tab=0;render()};
+}
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest(".tab");if(b){S.tab=+b.dataset.t;render()}};
+newCase();render();
+</script>
+</body>
+</html>
