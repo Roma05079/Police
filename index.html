@@ -76,7 +76,7 @@ const P=names.map(([n,m],i)=>({id:i,n,m,age:16+Math.floor(rnd()*55),hair:pick(HA
 P.forEach(p=>{if(p.age<20)p.job="студент"});
 const ab=a=>a<26?"молодой (до 25 лет)":a<46?"среднего возраста (26–45)":"пожилой (46+)";
 const ag=a=>a<26?0:a<46?1:2;
-const CL={m:p=>p.m,hair:p=>p.hair,car:p=>p.car,job:p=>p.job,d:p=>p.d,age:p=>ag(p.age),pr:p=>p.pr};
+const CL={m:p=>!!p.m,hair:p=>p.hair,car:p=>p.car,job:p=>p.job,d:p=>p.d,age:p=>ag(p.age),pr:p=>p.pr};
 const TX={m:p=>p.m?"Свидетель: «Это был мужчина».":"Свидетель: «Это была женщина».",hair:p=>`Очевидец: «У него(неё) ${p.hair} волосы».`,car:p=>`Камера: рядом стояла ${p.car} машина подозреваемого.`,job:p=>`Консьерж: «Работает — ${p.job}».`,d:p=>`Участковый: живёт в районе «${p.d}».`,age:p=>`Очевидец: «Выглядит ${ab(p.age)}».`,pr:p=>p.pr?"База: ранее судим(а).":"База: ранее не судим(а)."};
 const O=a=>a.map(x=>[x,x]);
 const FO={m:[["Муж.",true],["Жен.",false]],age:[["до 25",0],["26–45",1],["46+",2]],hair:O(HAIR),car:O(CAR),job:O(JOB),d:O(DIS),pr:[["судим",true],["не судим",false]]};
@@ -119,8 +119,8 @@ function render(){
 function tg(k,i){const v=FO[k][i][1];if(S.F[k]===v)delete S.F[k];else S.F[k]=v;render()}
 function list(){
  const q=S.q.toLowerCase().trim(),ks=Object.keys(S.F);
- const r=P.filter(p=>(!q||p.n.toLowerCase().includes(q))&&ks.every(k=>CL[k](p)===S.F[k]));
- $("ls").innerHTML=(r.map(p=>`<div class="p ${p.jail?"j":""}" onclick="card(${p.id})"><span class="av">${p.m?"👨":"👩"}</span><div><b>${p.n} ${p.jail?"🔒":""}</b><small>${p.age} л. · ${p.job} · ${p.d}</small></div></div>`).join(""))||'<div class="mut">Никого не найдено. Сбросьте фильтры.</div>';
+ const r=P.filter(p=>(!q||p.n.toLowerCase().includes(q))&&ks.every(k=>CL[k](p)==S.F[k]));
+ $("ls").innerHTML=`<div class="mut" style="margin-bottom:6px">Найдено: <b>${r.length}</b> ${ks.length||q?`<button class="chip" onclick="S.F={};S.q='';render()">✖ Сбросить</button>`:""}</div>`+((r.map(p=>`<div class="p ${p.jail?"j":""}" onclick="card(${p.id})"><span class="av">${p.m?"👨":"👩"}</span><div><b>${p.n} ${p.jail?"🔒":""}</b><small>${p.age} л. · ${p.job} · ${p.d}</small></div></div>`).join(""))||'<div class="mut">Никого не найдено. Сбросьте фильтры.</div>');
 }
 function modal(h){$("bx").innerHTML=h;$("md").classList.add("on")}
 function close(){$("md").classList.remove("on")}
